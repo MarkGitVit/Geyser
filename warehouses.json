@@ -1,0 +1,548 @@
+[
+  {
+    "id": 1,
+    "citta": "ADDIS ABEBA",
+    "latitudine": 9.0192,
+    "longitudine": 38.7525
+  },
+  {
+    "id": 2,
+    "citta": "ALGERI",
+    "latitudine": 36.7538,
+    "longitudine": 3.0588
+  },
+  {
+    "id": 3,
+    "citta": "AMSTERDAM",
+    "latitudine": 52.3676,
+    "longitudine": 4.9041
+  },
+  {
+    "id": 4,
+    "citta": "ASUNCIÓN",
+    "latitudine": -25.252546,
+    "longitudine": -57.613899
+  },
+  {
+    "id": 5,
+    "citta": "ATENE",
+    "latitudine": 37.9838,
+    "longitudine": 23.7275
+  },
+  {
+    "id": 6,
+    "citta": "ATLANTA",
+    "latitudine": 33.731002,
+    "longitudine": -84.410143
+  },
+  {
+    "id": 7,
+    "citta": "AUCKLAND",
+    "latitudine": -36.829582,
+    "longitudine": 174.777436
+  },
+  {
+    "id": 8,
+    "citta": "BANGKOK",
+    "latitudine": 13.787674,
+    "longitudine": 100.468755
+  },
+  {
+    "id": 9,
+    "citta": "BARCELLONA",
+    "latitudine": 41.378854,
+    "longitudine": 2.135784
+  },
+  {
+    "id": 10,
+    "citta": "BERLINO",
+    "latitudine": 52.497491,
+    "longitudine": 13.405428
+  },
+  {
+    "id": 11,
+    "citta": "BIELLA",
+    "latitudine": 45.524923,
+    "longitudine": 8.034207
+  },
+  {
+    "id": 12,
+    "citta": "BOGOTÁ",
+    "latitudine": 4.722991,
+    "longitudine": -74.068505
+  },
+  {
+    "id": 13,
+    "citta": "BOSTON",
+    "latitudine": 42.337735,
+    "longitudine": -71.051759
+  },
+  {
+    "id": 14,
+    "citta": "BRASILIA",
+    "latitudine": -15.769146,
+    "longitudine": -47.92228
+  },
+  {
+    "id": 15,
+    "citta": "BRUXELLES",
+    "latitudine": 50.874766,
+    "longitudine": 4.367551
+  },
+  {
+    "id": 16,
+    "citta": "BUENOS AIRES",
+    "latitudine": -34.61648,
+    "longitudine": -58.409162
+  },
+  {
+    "id": 17,
+    "citta": "CANBERRA",
+    "latitudine": -35.244323,
+    "longitudine": 149.116928
+  },
+  {
+    "id": 18,
+    "citta": "CARACAS",
+    "latitudine": 10.44802,
+    "longitudine": -66.935863
+  },
+  {
+    "id": 19,
+    "citta": "CARDIFF",
+    "latitudine": 51.5094,
+    "longitudine": -3.170802
+  },
+  {
+    "id": 20,
+    "citta": "CASABLANCA",
+    "latitudine": 33.5731,
+    "longitudine": -7.5898
+  },
+  {
+    "id": 21,
+    "citta": "CHICAGO",
+    "latitudine": 41.90267,
+    "longitudine": -87.611421
+  },
+  {
+    "id": 22,
+    "citta": "CITTÀ DEL MESSICO",
+    "latitudine": 19.435498,
+    "longitudine": -99.095351
+  },
+  {
+    "id": 23,
+    "citta": "COPENAGHEN",
+    "latitudine": 55.6761,
+    "longitudine": 12.5683
+  },
+  {
+    "id": 24,
+    "citta": "DALLAS",
+    "latitudine": 32.766983,
+    "longitudine": -96.792837
+  },
+  {
+    "id": 25,
+    "citta": "DETROIT",
+    "latitudine": 42.357752,
+    "longitudine": -83.036318
+  },
+  {
+    "id": 26,
+    "citta": "DORTMUND",
+    "latitudine": 51.542537,
+    "longitudine": 7.471488
+  },
+  {
+    "id": 27,
+    "citta": "DUBAI",
+    "latitudine": 25.2048,
+    "longitudine": 55.2708
+  },
+  {
+    "id": 28,
+    "citta": "DUBLINO",
+    "latitudine": 53.366166,
+    "longitudine": -6.296634
+  },
+  {
+    "id": 29,
+    "citta": "FIRENZE",
+    "latitudine": 43.747832,
+    "longitudine": 11.238951
+  },
+  {
+    "id": 30,
+    "citta": "GEORGETOWN",
+    "latitudine": 6.767683,
+    "longitudine": -58.176477
+  },
+  {
+    "id": 31,
+    "citta": "GIACARTA",
+    "latitudine": -6.24072,
+    "longitudine": 106.827838
+  },
+  {
+    "id": 32,
+    "citta": "GINEVRA",
+    "latitudine": 46.215255,
+    "longitudine": 6.132387
+  },
+  {
+    "id": 33,
+    "citta": "HELSINKI",
+    "latitudine": 60.159514,
+    "longitudine": 24.915161
+  },
+  {
+    "id": 34,
+    "citta": "HONG KONG",
+    "latitudine": 22.3193,
+    "longitudine": 114.1694
+  },
+  {
+    "id": 35,
+    "citta": "HONOLULU",
+    "latitudine": 21.288258,
+    "longitudine": -157.823368
+  },
+  {
+    "id": 36,
+    "citta": "HOUSTON",
+    "latitudine": 29.772243,
+    "longitudine": -95.36107
+  },
+  {
+    "id": 37,
+    "citta": "IL CAIRO",
+    "latitudine": 30.0444,
+    "longitudine": 31.2357
+  },
+  {
+    "id": 38,
+    "citta": "ISTANBUL",
+    "latitudine": 40.981891,
+    "longitudine": 28.99673
+  },
+  {
+    "id": 39,
+    "citta": "JOHANNESBURG",
+    "latitudine": -26.2041,
+    "longitudine": 28.0473
+  },
+  {
+    "id": 40,
+    "citta": "KUALA LUMPUR",
+    "latitudine": 3.139,
+    "longitudine": 101.6869
+  },
+  {
+    "id": 41,
+    "citta": "L'AVANA",
+    "latitudine": 23.086672,
+    "longitudine": -82.376244
+  },
+  {
+    "id": 42,
+    "citta": "LAGOS",
+    "latitudine": 6.5244,
+    "longitudine": 3.3792
+  },
+  {
+    "id": 43,
+    "citta": "LAS VEGAS",
+    "latitudine": 36.209062,
+    "longitudine": -115.1286
+  },
+  {
+    "id": 44,
+    "citta": "LIMA",
+    "latitudine": -12.041844,
+    "longitudine": -77.028031
+  },
+  {
+    "id": 45,
+    "citta": "LISBONA",
+    "latitudine": 38.749728,
+    "longitudine": -9.11722
+  },
+  {
+    "id": 46,
+    "citta": "LIVERPOOL",
+    "latitudine": 53.386724,
+    "longitudine": -3.029032
+  },
+  {
+    "id": 47,
+    "citta": "LONDRA",
+    "latitudine": 51.492636,
+    "longitudine": -0.146381
+  },
+  {
+    "id": 48,
+    "citta": "LOS ANGELES",
+    "latitudine": 34.029079,
+    "longitudine": -118.208267
+  },
+  {
+    "id": 49,
+    "citta": "MADRID",
+    "latitudine": 40.446909,
+    "longitudine": -3.718626
+  },
+  {
+    "id": 50,
+    "citta": "MANILA",
+    "latitudine": 14.611935,
+    "longitudine": 120.975851
+  },
+  {
+    "id": 51,
+    "citta": "MARSIGLIA",
+    "latitudine": 43.329664,
+    "longitudine": 5.366508
+  },
+  {
+    "id": 52,
+    "citta": "MIAMI",
+    "latitudine": 25.74289,
+    "longitudine": -80.21207
+  },
+  {
+    "id": 53,
+    "citta": "MILANO",
+    "latitudine": 45.469109,
+    "longitudine": 9.171019
+  },
+  {
+    "id": 54,
+    "citta": "MONTEVIDEO",
+    "latitudine": -34.894333,
+    "longitudine": -56.132674
+  },
+  {
+    "id": 55,
+    "citta": "MOSCA",
+    "latitudine": 55.747752,
+    "longitudine": 37.594846
+  },
+  {
+    "id": 56,
+    "citta": "MUMBAI",
+    "latitudine": 19.076,
+    "longitudine": 72.8777
+  },
+  {
+    "id": 57,
+    "citta": "NAIROBI",
+    "latitudine": -1.2921,
+    "longitudine": 36.8219
+  },
+  {
+    "id": 58,
+    "citta": "NAPOLI",
+    "latitudine": 40.891603,
+    "longitudine": 14.268862
+  },
+  {
+    "id": 59,
+    "citta": "NEW DELHI",
+    "latitudine": 28.581173,
+    "longitudine": 77.172769
+  },
+  {
+    "id": 60,
+    "citta": "NEW ORLEANS",
+    "latitudine": 29.919872,
+    "longitudine": -90.061304
+  },
+  {
+    "id": 61,
+    "citta": "NEW YORK",
+    "latitudine": 40.736166,
+    "longitudine": -74.012227
+  },
+  {
+    "id": 62,
+    "citta": "NIZZA",
+    "latitudine": 43.675282,
+    "longitudine": 7.25253
+  },
+  {
+    "id": 63,
+    "citta": "ORLANDO",
+    "latitudine": 28.57799,
+    "longitudine": -81.376871
+  },
+  {
+    "id": 64,
+    "citta": "OSLO",
+    "latitudine": 59.951586,
+    "longitudine": 10.781062
+  },
+  {
+    "id": 65,
+    "citta": "OTTAWA",
+    "latitudine": 45.382418,
+    "longitudine": -75.679542
+  },
+  {
+    "id": 66,
+    "citta": "PARIGI",
+    "latitudine": 48.871137,
+    "longitudine": 2.355158
+  },
+  {
+    "id": 67,
+    "citta": "PECHINO",
+    "latitudine": 39.885546,
+    "longitudine": 116.418677
+  },
+  {
+    "id": 68,
+    "citta": "PHILADELPHIA",
+    "latitudine": 39.921524,
+    "longitudine": -75.170419
+  },
+  {
+    "id": 69,
+    "citta": "PRAGA",
+    "latitudine": 50.0755,
+    "longitudine": 14.4378
+  },
+  {
+    "id": 70,
+    "citta": "QUITO",
+    "latitudine": -0.184402,
+    "longitudine": -78.431495
+  },
+  {
+    "id": 71,
+    "citta": "RIAD",
+    "latitudine": 24.7136,
+    "longitudine": 46.6753
+  },
+  {
+    "id": 72,
+    "citta": "RIGA",
+    "latitudine": 56.979668,
+    "longitudine": 24.086271
+  },
+  {
+    "id": 73,
+    "citta": "ROMA",
+    "latitudine": 41.902847,
+    "longitudine": 12.470692
+  },
+  {
+    "id": 74,
+    "citta": "ROSARIO",
+    "latitudine": -32.91379,
+    "longitudine": -60.609659
+  },
+  {
+    "id": 75,
+    "citta": "SAN FRANCISCO",
+    "latitudine": 37.758776,
+    "longitudine": -122.408284
+  },
+  {
+    "id": 76,
+    "citta": "SAN JUAN",
+    "latitudine": 18.474218,
+    "longitudine": -66.133473
+  },
+  {
+    "id": 77,
+    "citta": "SAN PAOLO",
+    "latitudine": -23.529499,
+    "longitudine": -46.63015
+  },
+  {
+    "id": 78,
+    "citta": "SANTIAGO DEL CILE",
+    "latitudine": -33.42661,
+    "longitudine": -70.666872
+  },
+  {
+    "id": 79,
+    "citta": "SANTO DOMINGO",
+    "latitudine": 18.446146,
+    "longitudine": -69.945268
+  },
+  {
+    "id": 80,
+    "citta": "SEATTLE",
+    "latitudine": 47.567758,
+    "longitudine": -122.297772
+  },
+  {
+    "id": 81,
+    "citta": "SEUL",
+    "latitudine": 37.596798,
+    "longitudine": 127.004533
+  },
+  {
+    "id": 82,
+    "citta": "SHANGHAI",
+    "latitudine": 31.215001,
+    "longitudine": 121.438334
+  },
+  {
+    "id": 83,
+    "citta": "SINGAPORE",
+    "latitudine": 1.3521,
+    "longitudine": 103.8198
+  },
+  {
+    "id": 84,
+    "citta": "STOCCOLMA",
+    "latitudine": 59.3293,
+    "longitudine": 18.0686
+  },
+  {
+    "id": 85,
+    "citta": "SUCRE",
+    "latitudine": -18.989359,
+    "longitudine": -65.226144
+  },
+  {
+    "id": 86,
+    "citta": "SYDNEY",
+    "latitudine": -33.901948,
+    "longitudine": 151.208179
+  },
+  {
+    "id": 87,
+    "citta": "TOKYO",
+    "latitudine": 35.641737,
+    "longitudine": 139.671148
+  },
+  {
+    "id": 88,
+    "citta": "TORINO",
+    "latitudine": 45.091567,
+    "longitudine": 7.657171
+  },
+  {
+    "id": 89,
+    "citta": "TORONTO",
+    "latitudine": 43.651223,
+    "longitudine": -79.379216
+  },
+  {
+    "id": 90,
+    "citta": "VIENNA",
+    "latitudine": 48.2082,
+    "longitudine": 16.3738
+  },
+  {
+    "id": 91,
+    "citta": "WASHINGTON",
+    "latitudine": 38.888405,
+    "longitudine": -77.007105
+  }
+]

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geyser – Ristorante islandese</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="hero">
+        <div class="insegna">
+            <h1>GEYSER</h1>
+            <div class="ornamento" aria-hidden="true"><span></span><i></i><span></span></div>
+            <p class="sottotitolo">Ristorante di cucina islandese</p>
+        </div>
+
+        <p class="invito">Scegli i tuoi piatti e ordinali subito: te li portiamo a casa.</p>
+        <button id="btn-carica">Carica menu dal server</button>
+        <p id="stato" role="status"></p>
+
+        <ul class="info-ristorante">
+            <li>Cucina islandese</li>
+            <li>Ordini online</li>
+            <li>Consegna a domicilio</li>
+        </ul>
+    </header>
+
+    <main class="container">
+        <section class="menu-section">
+            <div class="titolo-menu">
+                <h2>Il Nostro Menu</h2>
+                <div class="ornamento ornamento-scuro" aria-hidden="true"><span></span><i></i><span></span></div>
+                <p>Piatti preparati con ingredienti tipici del Nord.</p>
+            </div>
+            <div id="menu-container" class="grid-menu">
+                <div class="menu-vuoto">
+                    <p class="menu-vuoto-titolo">Il menu non è ancora stato servito</p>
+                    <p>Premi «Carica menu dal server» in alto per vedere i nostri piatti.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cart-section">
+            <h2>Il Tuo Carrello</h2>
+            <div id="cart-items">
+                <p class="empty-cart">Il carrello è vuoto</p>
+            </div>
+            <div class="cart-total">
+                <strong>Totale: </strong> <span id="cart-total-price">0.00</span> €
+            </div>
+            <div class="dati-ordine">
+                <label for="intestatario">Intestatario</label>
+                <input type="text" id="intestatario" placeholder="Nome e cognome" autocomplete="name">
+
+                <label for="citta">Città</label>
+                <select id="citta">
+                    <option value="">Caricamento città...</option>
+                </select>
+
+                <label for="indirizzo">Indirizzo</label>
+                <input type="text" id="indirizzo" placeholder="Via e numero civico" autocomplete="street-address">
+
+                <label for="richieste">Richieste particolari (facoltativo)</label>
+                <textarea id="richieste" rows="3" placeholder="Es. citofono, allergie, orario"></textarea>
+            </div>
+            <button id="checkout-btn" onclick="inviaOrdine()">Procedi all'Ordine</button>
+        </section>
+    </main>
+
+    <footer class="piede">
+        <p class="piede-nome">GEYSER</p>
+        <div class="ornamento" aria-hidden="true"><span></span><i></i><span></span></div>
+        <p>Ristorante di cucina islandese · Ordini online con consegna a domicilio</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

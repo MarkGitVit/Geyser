@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convertitore Immagine in Base64 per API</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkbg: '#0F172A',
+                        cardbg: '#1E293B',
+                        bordercolor: '#334155',
+                        brand: '#6366F1',
+                        brandhover: '#4F46E5',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A;
+            color: #F8FAFC;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #64748B;
+        }
+        .drag-active {
+            border-color: #6366F1 !important;
+            background-color: rgba(99, 102, 241, 0.1) !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-brand selection:text-white">
+
+    <!-- Navbar / Header -->
+    <header class="border-b border-bordercolor bg-slate-900/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                    <i class="fa-solid fa-code text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg text-white leading-tight">Image to Base64</h1>
+                    <p class="text-xs text-slate-400">Strumento per API, JSON e Sviluppatori</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2 text-xs bg-slate-800 text-slate-300 px-3 py-1.5 rounded-lg border border-bordercolor">
+                <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+                <span>100% Elaborazione locale nel Browser (Zero Loss)</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Colonna Sinistra: Dropzone, Configurazione e Dettagli File -->
+            <div class="lg:col-span-5 flex flex-col space-y-6">
+                
+                <!-- Card Dropzone -->
+                <div class="bg-cardbg rounded-2xl p-6 border border-bordercolor shadow-xl">
+                    <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-file-arrow-up text-brand"></i>
+                        1. Carica Immagine
+                    </h2>
+
+                    <!-- Area Trascinamento -->
+                    <div id="dropzone" class="border-2 border-dashed border-slate-700 hover:border-slate-500 rounded-xl p-6 flex flex-col items-center justify-center cursor-pointer transition-all duration-200 text-center bg-slate-900/40 relative min-h-[220px]">
+                        <input type="file" id="fileInput" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" />
+                        
+                        <div id="dropzoneEmptyState" class="flex flex-col items-center space-y-3">
+                            <div class="w-14 h-14 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 group-hover:text-brand transition-colors">
+                                <i class="fa-solid fa-cloud-arrow-up text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-slate-200">
+                                    <span class="text-brand hover:underline">Clicca per scegliere</span> o trascina l'immagine qui
+                                </p>
+                                <p class="text-xs text-slate-400 mt-1">PNG, JPG, WEBP, GIF, SVG, AVIF ecc.</p>
+                            </div>
+                        </div>
+
+                        <!-- Anteprima Immagine Caricata -->
+                        <div id="previewState" class="hidden flex-col items-center w-full space-y-3 z-20">
+                            <div class="relative group max-h-48 overflow-hidden rounded-lg border border-bordercolor bg-slate-950 p-1">
+                                <img id="imagePreview" src="" alt="Anteprima" class="max-h-44 object-contain rounded" />
+                            </div>
+                            <p class="text-xs text-emerald-400 flex items-center gap-1 font-medium">
+                                <i class="fa-solid fa-circle-check"></i> Immagine pronta per la conversione
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Opzioni di Formattazione -->
+                <div class="bg-cardbg rounded-2xl p-6 border border-bordercolor shadow-xl">
+                    <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-brand"></i>
+                        2. Formato Output
+                    </h2>
+
+                    <div class="space-y-3">
+                        <!-- Option 1: Pure Base64 -->
+                        <label class="flex items-start p-3.5 rounded-xl border border-bordercolor bg-slate-900/60 cursor-pointer hover:border-slate-600 transition-colors">
+                            <input type="radio" name="formatOption" value="pure" checked class="mt-1 text-brand focus:ring-brand accent-brand">
+                            <div class="ml-3">
+                                <span class="block text-sm font-medium text-slate-100">Solo Stringa Base64 Pura</span>
+                                <span class="block text-xs text-slate-400 mt-0.5">Consigliato per payload JSON API (`iVBORw0KGgo...`)</span>
+                            </div>
+                        </label>
+
+                        <!-- Option 2: Data URL -->
+                        <label class="flex items-start p-3.5 rounded-xl border border-bordercolor bg-slate-900/60 cursor-pointer hover:border-slate-600 transition-colors">
+                            <input type="radio" name="formatOption" value="dataUrl" class="mt-1 text-brand focus:ring-brand accent-brand">
+                            <div class="ml-3">
+                                <span class="block text-sm font-medium text-slate-100">Data URL Completo</span>
+                                <span class="block text-xs text-slate-400 mt-0.5">Include header MIME type (`data:image/png;base64,...`)</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Card Statistiche Dimensioni -->
+                <div id="statsCard" class="bg-cardbg rounded-2xl p-6 border border-bordercolor shadow-xl opacity-50 pointer-events-none transition-all">
+                    <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-pie text-brand"></i>
+                        Dettagli & Peso File
+                    </h2>
+
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between items-center py-2 border-b border-slate-800">
+                            <span class="text-slate-400">Nome File:</span>
+                            <span id="fileName" class="font-mono text-slate-200 truncate max-w-[200px]">-</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-slate-800">
+                            <span class="text-slate-400">Dimensioni Immagine:</span>
+                            <span id="imageDimensions" class="font-mono text-slate-200">-</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-slate-800">
+                            <span class="text-slate-400">Tipo MIME:</span>
+                            <span id="mimeType" class="font-mono text-slate-200">-</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-slate-800">
+                            <span class="text-slate-400">Dimensione Originale:</span>
+                            <span id="originalSize" class="font-mono text-slate-200 font-semibold">-</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-slate-400">Payload Base64 (+33%):</span>
+                            <span id="base64Size" class="font-mono text-indigo-400 font-bold">-</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Colonna Destra: Output Base64 & Controlli Copia -->
+            <div class="lg:col-span-7 flex flex-col space-y-6">
+                
+                <div class="bg-cardbg rounded-2xl p-6 border border-bordercolor shadow-xl flex flex-col h-full min-h-[480px]">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                            <i class="fa-solid fa-terminal text-brand"></i>
+                            3. Stringa Base64 Generata
+                        </h2>
+
+                        <!-- Badge di Stato -->
+                        <div class="flex items-center space-x-2">
+                            <span id="charCount" class="text-xs font-mono bg-slate-900 text-slate-400 px-3 py-1 rounded-full border border-bordercolor">
+                                0 caratteri
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Area Testo Base64 con Scroll integrato -->
+                    <div class="relative flex-grow flex flex-col">
+                        <textarea 
+                            id="base64Output" 
+                            readonly 
+                            placeholder="Carica un'immagine per generare la stringa Base64 qui..." 
+                            class="w-full flex-grow h-64 lg:h-full p-4 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 font-mono text-xs leading-relaxed focus:outline-none focus:border-brand resize-none custom-scrollbar select-all"
+                        ></textarea>
+                        
+                        <!-- Overlay Informativo Nessun File -->
+                        <div id="emptyOverlay" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm rounded-xl flex flex-col items-center justify-center text-slate-500 p-6 text-center">
+                            <i class="fa-solid fa-code text-4xl mb-3 text-slate-700"></i>
+                            <p class="text-sm font-medium">In attesa dell'immagine...</p>
+                            <p class="text-xs text-slate-600 mt-1">La conversione è istantanea e non riduce la qualità dell'immagine.</p>
+                        </div>
+                    </div>
+
+                    <!-- Pulsanti Azione Principali -->
+                    <div class="mt-6 flex flex-col sm:flex-row items-center gap-4">
+                        <!-- Pulsante Copia Principale -->
+                        <button 
+                            id="copyBtn" 
+                            disabled 
+                            class="w-full sm:w-2/3 py-3.5 px-6 rounded-xl bg-brand hover:bg-brandhover disabled:bg-slate-800 disabled:text-slate-600 disabled:cursor-not-allowed text-white font-semibold shadow-lg shadow-indigo-500/25 disabled:shadow-none flex items-center justify-center space-x-2 transition-all duration-200 active:scale-[0.99]"
+                        >
+                            <i class="fa-solid fa-copy text-lg"></i>
+                            <span id="copyBtnText">Copia stringa Base64</span>
+                        </button>
+
+                        <!-- Pulsante Reset / Nuova Immagine -->
+                        <button 
+                            id="resetBtn" 
+                            disabled 
+                            class="w-full sm:w-1/3 py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-slate-300 font-medium border border-bordercolor flex items-center justify-center space-x-2 transition-all duration-200"
+                        >
+                            <i class="fa-solid fa-arrow-rotate-left"></i>
+                            <span>Nuova immagine</span>
+                        </button>
+                    </div>
+
+                    <!-- Esempio JSON Snippet -->
+                    <div class="mt-6 pt-4 border-t border-slate-800">
+                        <details class="group">
+                            <summary class="text-xs text-slate-400 hover:text-slate-200 cursor-pointer flex items-center justify-between font-medium">
+                                <span><i class="fa-solid fa-code-merge mr-1.5 text-brand"></i> Mostra esempio JSON Payload per API</span>
+                                <i class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180"></i>
+                            </summary>
+                            <div class="mt-3 p-3 bg-slate-950 rounded-lg border border-slate-800 font-mono text-[11px] text-slate-400 overflow-x-auto">
+                                <span class="text-purple-400">{</span><br>
+                                &nbsp;&nbsp;<span class="text-sky-300">"filename"</span>: <span id="jsonFileName" class="text-emerald-300">"immagine.png"</span>,<br>
+                                &nbsp;&nbsp;<span class="text-sky-300">"mime_type"</span>: <span id="jsonMimeType" class="text-emerald-300">"image/png"</span>,<br>
+                                &nbsp;&nbsp;<span class="text-sky-300">"image_base64"</span>: <span class="text-amber-300">"&lt;INSERISCI_STRINGA_QUI&gt;"</span><br>
+                                <span class="text-purple-400">}</span>
+                            </div>
+                        </details>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 transform translate-y-20 opacity-0 transition-all duration-300 bg-emerald-600 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center space-x-3 z-50">
+        <i class="fa-solid fa-circle-check text-lg"></i>
+        <span class="font-medium text-sm">Stringa Base64 copiata negli appunti!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-bordercolor py-4 bg-slate-950 text-center text-xs text-slate-500">
+        <p>Conversione client-side lossless • Nessun caricamento su server • Pronto per REST, GraphQL o Webhook</p>
+    </footer>
+
+    <!-- Logica JavaScript -->
+    <script>
+        // Riferimenti agli elementi DOM
+        const dropzone = document.getElementById('dropzone');
+        const fileInput = document.getElementById('fileInput');
+        const dropzoneEmptyState = document.getElementById('dropzoneEmptyState');
+        const previewState = document.getElementById('previewState');
+        const imagePreview = document.getElementById('imagePreview');
+        const base64Output = document.getElementById('base64Output');
+        const emptyOverlay = document.getElementById('emptyOverlay');
+        const copyBtn = document.getElementById('copyBtn');
+        const copyBtnText = document.getElementById('copyBtnText');
+        const resetBtn = document.getElementById('resetBtn');
+        const statsCard = document.getElementById('statsCard');
+        const toast = document.getElementById('toast');
+
+        // Dettagli File
+        const fileNameEl = document.getElementById('fileName');
+        const imageDimensionsEl = document.getElementById('imageDimensions');
+        const mimeTypeEl = document.getElementById('mimeType');
+        const originalSizeEl = document.getElementById('originalSize');
+        const base64SizeEl = document.getElementById('base64Size');
+        const charCountEl = document.getElementById('charCount');
+        const jsonFileName = document.getElementById('jsonFileName');
+        const jsonMimeType = document.getElementById('jsonMimeType');
+
+        // Radio buttons opzione formato
+        const formatOptions = document.getElementsByName('formatOption');
+
+        // Stato dell'applicazione
+        let currentRawBase64 = '';
+        let currentDataUrl = '';
+        let currentFile = null;
+
+        // Gestione Drag and Drop
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropzone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropzone.classList.add('drag-active');
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropzone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropzone.classList.remove('drag-active');
+            }, false);
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            if (files && files.length > 0) {
+                handleFileSelect(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files.length > 0) {
+                handleFileSelect(e.target.files[0]);
+            }
+        });
+
+        // Cambio modalità formato (Puro vs Data URL)
+        formatOptions.forEach(radio => {
+            radio.addEventListener('change', () => {
+                updateOutputDisplay();
+            });
+        });
+
+        // Elaborazione del file selezionato
+        function handleFileSelect(file) {
+            if (!file.type.startsWith('image/')) {
+                showToast("Seleziona un file immagine valido!", "error");
+                return;
+            }
+
+            currentFile = file;
+
+            // Lettura del file tramite FileReader
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                currentDataUrl = e.target.result;
+                // Estrazione parte Base64 pura (dopo la virgola)
+                currentRawBase64 = currentDataUrl.split(',')[1] || '';
+
+                // Aggiornamento Anteprima visiva
+                imagePreview.src = currentDataUrl;
+                dropzoneEmptyState.classList.add('hidden');
+                previewState.classList.remove('hidden');
+                previewState.classList.add('flex');
+                emptyOverlay.classList.add('hidden');
+
+                // Abilitazione controlli
+                copyBtn.disabled = false;
+                resetBtn.disabled = false;
+                statsCard.classList.remove('opacity-50', 'pointer-events-none');
+
+                // Calcolo dimensioni pixel dell'immagine
+                const img = new Image();
+                img.onload = function () {
+                    imageDimensionsEl.textContent = `${this.width} × ${this.height} px`;
+                };
+                img.src = currentDataUrl;
+
+                // Popolamento dettagli file
+                fileNameEl.textContent = file.name;
+                mimeTypeEl.textContent = file.type || 'image/unknown';
+                originalSizeEl.textContent = formatBytes(file.size);
+
+                jsonFileName.textContent = `"${file.name}"`;
+                jsonMimeType.textContent = `"${file.type || 'image/png'}"`;
+
+                // Aggiorna campo di testo
+                updateOutputDisplay();
+            };
+
+            reader.readAsDataURL(file);
+        }
+
+        // Aggiorna il testo Base64 visibile in base al radio selezionato
+        function updateOutputDisplay() {
+            if (!currentDataUrl) return;
+
+            const selectedFormat = Array.from(formatOptions).find(r => r.checked).value;
+            const textToDisplay = selectedFormat === 'dataUrl' ? currentDataUrl : currentRawBase64;
+
+            base64Output.value = textToDisplay;
+
+            // Calcolo peso payload Base64 e numero di caratteri
+            const stringLength = textToDisplay.length;
+            const base64SizeBytes = Math.ceil(stringLength * (3 / 4));
+            
+            base64SizeEl.textContent = formatBytes(base64SizeBytes);
+            charCountEl.textContent = `${stringLength.toLocaleString('it-IT')} caratteri`;
+        }
+
+        // Funzione per la Copia negli Appunti (con Fallback robusto per iframe)
+        copyBtn.addEventListener('click', () => {
+            const textToCopy = base64Output.value;
+            if (!textToCopy) return;
+
+            copyToClipboard(textToCopy)
+                .then(() => {
+                    triggerCopyFeedback();
+                })
+                .catch(() => {
+                    showToast("Errore durante la copia. Prova a selezionare manualmente il testo.", "error");
+                });
+        });
+
+        // Logica Copia + Fallback per iframe / contesti privi di HTTPS
+        function copyToClipboard(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+            } else {
+                return fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
+            return new Promise((resolve, reject) => {
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                textArea.style.position = "fixed";
+                textArea.style.top = "0";
+                textArea.style.left = "-9999px";
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+
+                try {
+                    const successful = document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    if (successful) {
+                        resolve();
+                    } else {
+                        reject();
+                    }
+                } catch (err) {
+                    document.body.removeChild(textArea);
+                    reject(err);
+                }
+            });
+        }
+
+        // Feedback Visivo di Avvenuta Copia
+        function triggerCopyFeedback() {
+            const originalText = copyBtnText.textContent;
+            copyBtnText.textContent = "Copiato negli appunti!";
+            copyBtn.classList.remove('bg-brand', 'hover:bg-brandhover');
+            copyBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+
+            showToast("Stringa Base64 copiata negli appunti con successo!");
+
+            setTimeout(() => {
+                copyBtnText.textContent = originalText;
+                copyBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+                copyBtn.classList.add('bg-brand', 'hover:bg-brandhover');
+            }, 2000);
+        }
+
+        // Pulsante di Reset
+        resetBtn.addEventListener('click', resetApp);
+
+        function resetApp() {
+            fileInput.value = '';
+            currentRawBase64 = '';
+            currentDataUrl = '';
+            currentFile = null;
+            base64Output.value = '';
+
+            dropzoneEmptyState.classList.remove('hidden');
+            previewState.classList.add('hidden');
+            previewState.classList.remove('flex');
+            emptyOverlay.classList.remove('hidden');
+
+            copyBtn.disabled = true;
+            resetBtn.disabled = true;
+            statsCard.classList.add('opacity-50', 'pointer-events-none');
+
+            fileNameEl.textContent = '-';
+            imageDimensionsEl.textContent = '-';
+            mimeTypeEl.textContent = '-';
+            originalSizeEl.textContent = '-';
+            base64SizeEl.textContent = '-';
+            charCountEl.textContent = '0 caratteri';
+
+            jsonFileName.textContent = '"immagine.png"';
+            jsonMimeType.textContent = '"image/png"';
+        }
+
+        // Notifica Toast integrata
+        function showToast(message, type = "success") {
+            toast.children[1].textContent = message;
+            if (type === "error") {
+                toast.classList.remove('bg-emerald-600');
+                toast.classList.add('bg-rose-600');
+            } else {
+                toast.classList.remove('bg-rose-600');
+                toast.classList.add('bg-emerald-600');
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Helper Utility per Formattazione Byte
+        function formatBytes(bytes, decimals = 2) {
+            if (!bytes || bytes === 0) return '0 Byte';
+            const k = 1024;
+            const dm = decimals < 0 ? 0 : decimals;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
+        }
+    </script>
+</body>
+</html>

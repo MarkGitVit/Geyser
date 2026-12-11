@@ -1,0 +1,2 @@
+dotnet run --urls "http://0.0.0.0:5000"
+New-NetFirewallRule -DisplayName "Menu API" -Direction Inbound -Protocol TCP -LocalPort 5000 -Action Allow

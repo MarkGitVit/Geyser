@@ -1,0 +1,6 @@
+@GeyserBackEnd_HostAddress = http://localhost:5069
+
+GET {{GeyserBackEnd_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
